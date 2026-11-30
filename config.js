@@ -1,0 +1,1 @@
+window.HN_CFG = { url: "https://batzruuktdrgmxsywvwn.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhdHpydXVrdGRyZ214c3l3dnduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzYzOTUsImV4cCI6MjExMTIxMjM5NX0.CQqRdGHB5WMbMCbmAuDopls5Gv3Hqdt4JCfHkf5oq2s" };
