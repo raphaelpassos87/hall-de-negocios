@@ -2960,7 +2960,7 @@ document.fonts?.ready.then(movePill); movePill();
   /* Vídeos das cidades: guardados na memória depois da primeira carga para a troca de cidade ser imediata */
   const VCACHE = {};
   function preloadVideos() {
-    const c = navigator.connection || {}; if (REDUCED || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")) return;
+    const c = navigator.connection || {}; if (REDUCED || c.saveData || /2g/.test(c.effectiveType || "")) return;
     const list = [...new Set(Object.values(HERO_FIXO))].filter(u => !VCACHE[u]);
     list.forEach(u => { const im = new Image(); im.src = u.replace(/\.mp4$/, ".jpg"); });
     (async () => { for (const u of list) { try { const r = await fetch(u); if (r.ok) VCACHE[u] = URL.createObjectURL(await r.blob()); } catch (e) {} } })();
