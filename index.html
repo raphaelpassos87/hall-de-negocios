@@ -777,7 +777,7 @@ dialog::backdrop { background: rgba(8, 6, 4, .62); backdrop-filter: blur(4px); -
 .stage .h-city { display: inline-block; }
 .stage .h-city.long { font-size: .74em; }
 .stage .sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--ct) 34%, transparent), transparent 60%); transition: background 1s ease; }
-.stage .hero-vid { transition: opacity .45s ease; }
+.stage .hero-vid { transition: opacity .3s ease; }
 .stage.city-swap .hero-copy > * { animation: citySwap .9s cubic-bezier(.2, .75, .2, 1) both; }
 .stage.city-swap .hero-copy > *:nth-child(2) { animation-delay: .06s; } .stage.city-swap .hero-copy > *:nth-child(3) { animation-delay: .12s; } .stage.city-swap .hero-copy > *:nth-child(4) { animation-delay: .18s; }
 .stage.city-swap .hero-vid, .stage.city-swap .reel { animation: cityFade 1s ease both; }
@@ -1177,7 +1177,7 @@ body, .stage .sky, .nav { transition: background-color .8s ease, color .8s ease;
   <section class="stage" aria-label="Apresentação">
     <div class="sky" aria-hidden="true"></div>
     <div class="reel" id="reel" aria-hidden="true"></div>
-    <video class="hero-vid" id="heroVid" muted loop playsinline autoplay preload="metadata" aria-hidden="true" hidden></video>
+    <video class="hero-vid" id="heroVid" muted loop playsinline autoplay preload="auto" aria-hidden="true" hidden></video>
     <div class="shade" aria-hidden="true"></div>
     <canvas id="field" aria-hidden="true"></canvas>
     <div class="wrap stage-inner">
@@ -2953,11 +2953,20 @@ document.fonts?.ready.then(movePill); movePill();
     const fixo = typeof id === "string" && id.startsWith("videos/");
     hasVid = !!id && (fixo || /^[A-Za-z0-9_-]+$/.test(id));
     vid.hidden = !hasVid; $("vidDel").hidden = !hasVid || fixo;
-    if (hasVid) { const u = fixo || /^https?:/.test(id) ? id : "/_blob/" + id; if (!vid.src.endsWith(u)) { vid.src = u; } if (!REDUCED) vid.play().catch(() => {}); }
-    else { vid.removeAttribute("src"); vid.load(); }
+    if (hasVid) { const u = VCACHE[id] || (fixo || /^https?:/.test(id) ? id : "/_blob/" + id); if (fixo) vid.poster = id.replace(/\.mp4$/, ".jpg"); else vid.removeAttribute("poster"); if (vid.src !== u && !vid.src.endsWith(u)) { vid.src = u; } if (!REDUCED) vid.play().catch(() => {}); }
+    else { vid.removeAttribute("src"); vid.removeAttribute("poster"); vid.load(); }
     runReel();
   }
-  window.heroCity = () => { const v = HERO.vids || {}; const id = v["hero-" + S.cid] || (S.cid === "maracaju" ? v.hero : null) || HERO_FIXO[S.cid] || null; if (stage.dataset.vid !== String(id)) { stage.dataset.vid = String(id); vid.style.opacity = 0; setTimeout(() => { setVideo(id); vid.style.opacity = ""; }, hasVid ? 450 : 0); } };
+  /* Vídeos das cidades: guardados na memória depois da primeira carga para a troca de cidade ser imediata */
+  const VCACHE = {};
+  function preloadVideos() {
+    const c = navigator.connection || {}; if (REDUCED || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")) return;
+    const list = [...new Set(Object.values(HERO_FIXO))].filter(u => !VCACHE[u]);
+    list.forEach(u => { const im = new Image(); im.src = u.replace(/\.mp4$/, ".jpg"); });
+    (async () => { for (const u of list) { try { const r = await fetch(u); if (r.ok) VCACHE[u] = URL.createObjectURL(await r.blob()); } catch (e) {} } })();
+  }
+  setTimeout(() => { if ("requestIdleCallback" in window) requestIdleCallback(preloadVideos, { timeout: 4000 }); else preloadVideos(); }, 2500);
+  window.heroCity = () => { const v = HERO.vids || {}; const id = v["hero-" + S.cid] || (S.cid === "maracaju" ? v.hero : null) || HERO_FIXO[S.cid] || null; if (stage.dataset.vid !== String(id)) { stage.dataset.vid = String(id); const fast = !hasVid || VCACHE[id]; vid.style.opacity = 0; setTimeout(() => { setVideo(id); vid.style.opacity = ""; }, fast ? 160 : 300); } };
   window.heroLoad = db => {
     db.collection("config").onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { const v = (d.data() || {}).videoId; if (v) m[d.id] = v; }); HERO.vids = m; heroCity(); }, () => {});
     $("vidBtn").addEventListener("click", () => { HERO.up = S.cid; $("vidFile").click(); });
