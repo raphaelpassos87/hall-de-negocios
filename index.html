@@ -829,6 +829,15 @@ dialog::backdrop { background: rgba(8, 6, 4, .62); backdrop-filter: blur(4px); -
 .bel-banner small { color: #cdbfb8; font-size: .86rem; }
 .bel-banner:hover .btn-bel { background: #c5a059; color: #2e2320; } .bel-banner:hover .btn-bel .rt-st { fill: #2e2320; } .bel-banner:hover .btn-bel i { color: #2e2320; }
 
+.cat[data-cat="fretes"] { position: relative; overflow: hidden; color: #fff; border-color: rgba(255, 200, 0, .7); background: linear-gradient(180deg, #17a05c, #0e7a45 60%, #075a32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 22px -8px rgba(0, 0, 0, .7); }
+.cat[data-cat="fretes"] svg { color: #ffc800; stroke: #ffc800; }
+.cat[data-cat="fretes"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 200, 0, .3) 50%, transparent 65%); transform: translateX(-120%); animation: belShine 3.4s ease-in-out infinite; pointer-events: none; }
+.cat[data-cat="fretes"] .n { color: #ffc800; }
+.cat[data-cat="fretes"]:hover { border-color: #ffc800; }
+.cat[data-cat="fretes"][aria-pressed="true"] { color: #2e2400; border-color: #ffc800; background: linear-gradient(180deg, #ffe04d, #ffc800 58%, #d9a300); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 24px -4px rgba(255, 200, 0, .8); }
+.cat[data-cat="fretes"][aria-pressed="true"] svg { color: #0e7a45; stroke: #0e7a45; }
+.cat[data-cat="fretes"][aria-pressed="true"] .n { color: #0e7a45; }
+@media (prefers-reduced-motion: reduce) { .cat[data-cat="fretes"]::after { animation: none; } }
 .cat[data-cat="beleza"] { position: relative; overflow: hidden; color: #faf7f5; border-color: rgba(197, 160, 89, .7); background: #2e2320; box-shadow: 0 0 0 1px rgba(197, 160, 89, .15) inset, 0 6px 22px -8px rgba(0, 0, 0, .7); }
 .cat[data-cat="beleza"] svg { color: #c5a059; stroke: #c5a059; }
 .cat[data-cat="beleza"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(197, 160, 89, .3) 50%, transparent 65%); transform: translateX(-120%); animation: belShine 3.4s ease-in-out infinite; pointer-events: none; }
@@ -1680,7 +1689,7 @@ const CATS = [
   { id: "comida", nome: "Comida caseira", cor: "#a1452b", icon: '<path d="M5 11h14a7 7 0 0 1-14 0zM9 7c0-1.2 1-1.2 1-2.4M13 7c0-1.2 1-1.2 1-2.4M4 21h16"/>' },
   { id: "animais", nome: "Animais", cor: "#72652a", icon: '<circle cx="8" cy="8.5" r="1.6"/><circle cx="16" cy="8.5" r="1.6"/><circle cx="5.2" cy="12.6" r="1.4"/><circle cx="18.8" cy="12.6" r="1.4"/><path d="M12 12.5c-3 0-4.6 3.1-4.6 4.6S9 20 12 20s4.6-1.4 4.6-2.9-1.6-4.6-4.6-4.6z"/>' },
   { id: "saude", nome: "Saúde", cor: "#0f5c4d", icon: '<path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/>' },
-  { id: "fretes", nome: "Fretes e mudanças", cor: "#4b6b8a", icon: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>' },
+  { id: "fretes", nome: "Fretes e mudanças", cor: "#0e7a45", icon: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>' },
   { id: "assistencia", nome: "Assistência técnica", cor: "#3d6e64", icon: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/>' },
   { id: "eventos", nome: "Eventos e festas", cor: "#9a4f7a", icon: '<path d="M5 20l3.5-11L15 15.5zM14 4v2M19 9h-2M17.5 5.5l-1.5 1.5M11 3.5l.5 1.5M20 13l-1.5-.5"/>' },
   { id: "outros", nome: "Outros", cor: "#565e66", icon: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>' }
