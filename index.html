@@ -2948,7 +2948,7 @@ document.fonts?.ready.then(movePill); movePill();
     const next = cards.filter(c => cidOf(c) === S.cid && c.foto && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(c.foto)).slice(0, 8).map(c => c.foto);
     if (next.join("|") === photos.join("|")) return; photos = next; runReel();
   };
-  const HERO_FIXO = { "jardim-guia-lopes": "videos/jardim.mp4", "nioaque": "videos/nioaque.mp4", "campo-grande": "videos/campo-grande.mp4", "dourados": "videos/dourados.mp4" };
+  const HERO_FIXO = { "maracaju": "videos/maracaju.mp4", "jardim-guia-lopes": "videos/jardim.mp4", "nioaque": "videos/nioaque.mp4", "campo-grande": "videos/campo-grande.mp4", "dourados": "videos/dourados.mp4" };
   function setVideo(id) {
     const fixo = typeof id === "string" && id.startsWith("videos/");
     hasVid = !!id && (fixo || /^[A-Za-z0-9_-]+$/.test(id));
